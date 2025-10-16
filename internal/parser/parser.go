@@ -5,8 +5,10 @@ import (
 	"strings"
 )
 
+// ResourceType is type of downloading resource
 type ResourceType string
 
+// Resource types
 const (
 	ResourceHTML  ResourceType = "html"
 	ResourceCSS   ResourceType = "css"
@@ -15,17 +17,21 @@ const (
 	ResourceOther ResourceType = "other"
 )
 
+// Link describe found link with URL and recourse Type
 type Link struct {
 	URL  string
 	Type ResourceType
 }
 
+// Parser get links from HTML-documents
 type Parser struct{}
 
+// New create *Parser
 func New() *Parser {
 	return &Parser{}
 }
 
+// ExtractLinks parse  HTML-doc and return list of links
 func (p *Parser) ExtractLinks(content string) []Link {
 	doc, err := html.Parse(strings.NewReader(content))
 	if err != nil {

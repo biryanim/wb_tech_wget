@@ -5,14 +5,17 @@ import (
 	"strings"
 )
 
+// Resolver responsible for resolving relative URLs to absolute URLs, taking into account the base URL
 type Resolver struct {
 	baseURL *url.URL
 }
 
+// New create *Resolver
 func New(baseURL *url.URL) *Resolver {
 	return &Resolver{baseURL}
 }
 
+// Resolve converts the href to an absolute URL relative to the baseUrl, if necessary.
 func (r *Resolver) Resolve(baseURL, href string) string {
 	if r.shouldSkip(href) {
 		return ""
@@ -33,6 +36,7 @@ func (r *Resolver) Resolve(baseURL, href string) string {
 	return resolved.String()
 }
 
+// IsSameDomain checks whether urlStr belongs to the same domain as baseUrl Resolver
 func (r *Resolver) IsSameDomain(urlStr string) bool {
 	parsedURL, err := url.Parse(urlStr)
 	if err != nil {

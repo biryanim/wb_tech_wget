@@ -9,10 +9,12 @@ import (
 	"strings"
 )
 
+// FileStorage save downloaded resources in file system
 type FileStorage struct {
 	baseDir string
 }
 
+// New create *FileStorage
 func New(baseDir string) (*FileStorage, error) {
 	if err := os.MkdirAll(baseDir, 0755); err != nil {
 		return nil, fmt.Errorf("failed to create directory: %w", err)
@@ -21,6 +23,7 @@ func New(baseDir string) (*FileStorage, error) {
 	return &FileStorage{baseDir: baseDir}, nil
 }
 
+// Save put content in localPath
 func (s *FileStorage) Save(url string, content []byte) error {
 	localPath := s.getLocalPath(url)
 	return s.saveFile(localPath, content)

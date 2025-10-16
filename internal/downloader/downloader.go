@@ -15,6 +15,7 @@ import (
 
 const queueCapacity = 100
 
+// Downloader download resources from web-sites
 type Downloader struct {
 	config      *config.Config
 	baseURL     *url.URL
@@ -29,6 +30,7 @@ type Downloader struct {
 	parser      *parser.Parser
 }
 
+// New create *Downloader
 func New(baseURL string, config *config.Config) (*Downloader, error) {
 	parsedURL, err := url.Parse(baseURL)
 	if err != nil {
@@ -57,6 +59,7 @@ func New(baseURL string, config *config.Config) (*Downloader, error) {
 	}, nil
 }
 
+// Start starts downloading process
 func (d *Downloader) Start(startURL string) error {
 	for i := 0; i < d.config.MaxConcurrent; i++ {
 		d.wg.Add(1)

@@ -2,12 +2,14 @@ package config
 
 import "time"
 
+// Config constants
 const (
 	MaxConcurrent = 5
 	Timeout       = 30 * time.Second
 	UserAgent     = "SimpleWget"
 )
 
+// Config configuration for downloader
 type Config struct {
 	MaxDepth      int
 	MaxConcurrent int
@@ -16,6 +18,7 @@ type Config struct {
 	SaveDir       string
 }
 
+// NewConfig create *Config
 func NewConfig(maxDepth int, saveDir string) *Config {
 	return &Config{
 		MaxDepth:      maxDepth,
