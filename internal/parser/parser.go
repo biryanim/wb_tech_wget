@@ -1,8 +1,9 @@
 package parser
 
 import (
-	"golang.org/x/net/html"
 	"strings"
+
+	"golang.org/x/net/html"
 )
 
 // ResourceType is type of downloading resource

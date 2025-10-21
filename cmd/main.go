@@ -2,9 +2,10 @@ package main
 
 import (
 	"fmt"
+	"os"
+
 	"github.com/biryanim/wb_tech_wget/internal/config"
 	"github.com/biryanim/wb_tech_wget/internal/downloader"
-	"os"
 )
 
 const (

@@ -2,15 +2,16 @@ package downloader
 
 import (
 	"fmt"
-	"github.com/biryanim/wb_tech_wget/internal/config"
-	"github.com/biryanim/wb_tech_wget/internal/parser"
-	"github.com/biryanim/wb_tech_wget/internal/storage"
-	"github.com/biryanim/wb_tech_wget/internal/urlresolver"
 	"io"
 	"net/http"
 	"net/url"
 	"strings"
 	"sync"
+
+	"github.com/biryanim/wb_tech_wget/internal/config"
+	"github.com/biryanim/wb_tech_wget/internal/parser"
+	"github.com/biryanim/wb_tech_wget/internal/storage"
+	"github.com/biryanim/wb_tech_wget/internal/urlresolver"
 )
 
 const queueCapacity = 100
